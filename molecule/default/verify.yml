@@ -26,3 +26,20 @@
         BAO_ADDR: https://127.0.0.1:8200
         BAO_SKIP_VERIFY: "true"
       changed_when: true
+
+    - name: Read the configuration file the service starts with
+      ansible.builtin.command:
+        cmd: systemctl show --property ExecStart --value openbao
+      register: openbao_server_execstart
+      changed_when: false
+
+    - name: Read the started configuration file
+      ansible.builtin.slurp:
+        src: "{{ openbao_server_execstart.stdout | regex_search('-config=(\\S+)', '\\1') | first }}"
+      register: openbao_server_started_config
+
+    - name: Assert the service starts with the configuration of this role
+      ansible.builtin.assert:
+        that:
+          - "'Ansible managed' in openbao_server_started_config.content | b64decode"
+        quiet: true
