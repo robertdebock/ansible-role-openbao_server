@@ -64,6 +64,7 @@ The machine needs to be prepared. In CI this is done using [`molecule/default/pr
 
   roles:
     - role: robertdebock.bootstrap
+    - role: robertdebock.openbao_repository
     - role: robertdebock.openbao
 
   tasks:
@@ -161,6 +162,7 @@ The following roles are used to prepare a system. You can prepare your system in
 | Requirement | GitHub | GitLab |
 |-------------|--------|--------|
 |[robertdebock.bootstrap](https://galaxy.ansible.com/robertdebock/bootstrap)|[![Build Status GitHub](https://github.com/robertdebock/ansible-role-bootstrap/workflows/Ansible%20Molecule/badge.svg)](https://github.com/robertdebock/ansible-role-bootstrap/actions)|[![Build Status GitLab](https://gitlab.com/robertdebock-iac/ansible-role-bootstrap/badges/master/pipeline.svg)](https://gitlab.com/robertdebock-iac/ansible-role-bootstrap)|
+|[robertdebock.openbao_repository](https://galaxy.ansible.com/robertdebock/openbao_repository)|[![Build Status GitHub](https://github.com/robertdebock/ansible-role-openbao_repository/workflows/Ansible%20Molecule/badge.svg)](https://github.com/robertdebock/ansible-role-openbao_repository/actions)|[![Build Status GitLab](https://gitlab.com/robertdebock-iac/ansible-role-openbao_repository/badges/master/pipeline.svg)](https://gitlab.com/robertdebock-iac/ansible-role-openbao_repository)|
 |[robertdebock.openbao](https://galaxy.ansible.com/robertdebock/openbao)|[![Build Status GitHub](https://github.com/robertdebock/ansible-role-openbao/workflows/Ansible%20Molecule/badge.svg)](https://github.com/robertdebock/ansible-role-openbao/actions)|[![Build Status GitLab](https://gitlab.com/robertdebock-iac/ansible-role-openbao/badges/master/pipeline.svg)](https://gitlab.com/robertdebock-iac/ansible-role-openbao)|
 
 ## [Context](#context)

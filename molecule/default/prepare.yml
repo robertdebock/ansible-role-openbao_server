@@ -6,6 +6,7 @@
 
   roles:
     - role: robertdebock.bootstrap
+    - role: robertdebock.openbao_repository
     - role: robertdebock.openbao
 
   tasks:
