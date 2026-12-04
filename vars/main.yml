@@ -1,5 +1,11 @@
 ---
 # vars file for openbao_server
 
-# The deb and rpm packages both start `bao server -config=/etc/openbao/openbao.hcl`.
-openbao_server_configuration_directory: /etc/openbao
+# Where OpenBao reads its configuration depends on the installed build, not on the distribution:
+# upstream packages run `bao server -config=/etc/openbao/openbao.hcl`, the Fedora build runs
+# `bao server -config=/etc/openbao.d` (a directory). The path is read from the service unit.
+_openbao_server_config_argument: "{{ openbao_server_service.status.ExecStart | default('') | regex_search('-config=(\\S+)', '\\1') | default([''], true) | first }}"
+
+openbao_server_configuration_file: "{{ _openbao_server_config_argument if _openbao_server_config_argument is regex('\\.(hcl|json)$') else _openbao_server_config_argument ~ '/openbao.hcl' }}"
+
+openbao_server_configuration_directory: "{{ openbao_server_configuration_file | dirname }}"

@@ -35,8 +35,11 @@
 
     - name: Read the started configuration file
       ansible.builtin.slurp:
-        src: "{{ openbao_server_execstart.stdout | regex_search('-config=(\\S+)', '\\1') | first }}"
+        # -config is a file (upstream packages) or a directory (Fedora build).
+        src: "{{ _config if _config is regex('\\.(hcl|json)$') else _config ~ '/openbao.hcl' }}"
       register: openbao_server_started_config
+      vars:
+        _config: "{{ openbao_server_execstart.stdout | regex_search('-config=(\\S+)', '\\1') | first }}"
 
     - name: Assert the service starts with the configuration of this role
       ansible.builtin.assert:
